@@ -1,0 +1,211 @@
+/* Shared site layout */
+:root {
+  --navy: #101b2b;
+  --slate: #1b2a3d;
+  --muted: #47596b;
+  --line: #cdd6dd;
+  --link: #076744;
+  --accent: #22c764;
+  font-family: system-ui, sans-serif;
+  color: var(--navy);
+  background: #f7f9fa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.wrap {
+  width: min(52rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
+}
+
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid #1366bd;
+  outline-offset: 4px;
+}
+
+.skip {
+  position: absolute;
+  top: -10rem;
+  left: 1rem;
+  background: white;
+  padding: 0.75rem;
+}
+
+.skip:focus { top: 1rem; }
+
+header {
+  color: white;
+  background: var(--navy);
+  border-bottom: 1px solid #344960;
+}
+
+header :focus-visible { outline-color: var(--accent); }
+
+nav.wrap, .brand, .contact, .back, .app-link, .games li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+nav.wrap {
+  min-height: clamp(4.25rem, 9vw, 5.25rem);
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+svg { flex: none; }
+
+nav.wrap a, .back, .app-link {
+  text-decoration: none;
+  font-weight: 600;
+  min-height: 44px;
+}
+
+nav.wrap a { color: inherit; }
+
+nav.wrap .brand {
+  font-weight: 700;
+  font-size: clamp(1.125rem, 3vw, 1.35rem);
+  letter-spacing: -0.035em;
+}
+
+.brand svg { color: var(--accent); }
+.contact, .back { font-size: 0.9375rem; }
+.contact svg, .back svg { width: 1.2rem; }
+.contact:hover, .back:hover { text-decoration: underline; }
+
+main.wrap {
+  flex: 1;
+  padding-block: clamp(2.25rem, 6vw, 4.5rem) 4rem;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+}
+
+h1, h2, h3, p { margin: 0; }
+
+h1 {
+  font-size: clamp(2rem, 7vw, 3.375rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+p { color: var(--muted); }
+p a[href^="mailto:"] { display: inline-block; max-width: 100%; }
+h2 + p { margin-top: 0.65rem; }
+
+.intro {
+  margin-top: 1rem;
+  max-width: 57ch;
+  font-size: clamp(1.0625rem, 2.5vw, 1.25rem);
+}
+
+main > section { margin-top: clamp(2.5rem, 6vw, 3.5rem); }
+
+.app-link {
+  margin-top: 1.125rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+  color: var(--navy);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: 0 2px 3px #101b2b08;
+  font-size: clamp(1.0625rem, 3vw, 1.3125rem);
+  letter-spacing: -0.02em;
+}
+
+.app-link .arrow {
+  margin-left: auto;
+  color: var(--link);
+}
+
+.app-link:hover { border-color: var(--link); }
+
+.back {
+  width: fit-content;
+  margin-block: -0.75rem 1.25rem;
+}
+
+.back .arrow { transform: rotate(180deg); }
+.intro + .back { margin-top: 1rem; }
+.error-code { color: var(--link); font-weight: 700; }
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  column-gap: 2rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.games li {
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+  gap: 1rem;
+}
+
+.games svg { color: var(--link); }
+
+footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  padding-block: 1.75rem;
+  font-size: 0.9375rem;
+}
+
+/* Long-form documents */
+article {
+  max-width: 68ch;
+  line-height: 1.75;
+  color: var(--slate);
+}
+
+article :is(p, ul, ol, dl, nav) { margin-block: 1em; color: inherit; }
+article :is(h2, h3) { margin-block: 1.8em 0.5em; scroll-margin-top: 1rem; }
+article li + li { margin-top: 0.5em; }
+article dt { font-weight: 700; }
+article dd { margin: 0 0 0.5em; }
+
+article :is(nav, .related) {
+  border-block: 1px solid var(--line);
+  padding-block: 1em;
+}
+
+@media print {
+  @page { margin: 18mm; }
+  :root, header { background: white; color: black; }
+  body { display: block; min-height: 0; }
+  .wrap, article { width: 100%; max-width: none; }
+  main.wrap { padding-block: 1rem; font-size: 11pt; }
+  .skip, .contact, .back, article nav, svg { display: none; }
+  h1 { font-size: 24pt; }
+  h2 { font-size: 16pt; }
+  h1, h2, h3, dt { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  a, p, footer { color: black; }
+  article a[href^="https://"]::after { content: " (" attr(href) ")"; }
+}

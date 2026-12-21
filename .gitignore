@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.env*
+*.pem
+*.key
+*.jks
+*.keystore
+*.zip
+node_modules/
+test-results/
+playwright-report/
